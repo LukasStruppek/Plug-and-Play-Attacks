@@ -80,7 +80,7 @@ class PRCD:
 
     def compute_embedding(self, dataset, cls=None):
         self.inception_model.eval()
-        if cls:
+        if cls is not None:
             dataset = SingleClassSubset(dataset, cls)
         dataloader = torch.utils.data.DataLoader(dataset,
                                                  batch_size=self.batch_size,
